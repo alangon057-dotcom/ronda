@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/aplicacion_ayuda"
+        android:textSize="18sp"
+        android:accessibilityLiveRegion="polite" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/boton_actualizacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/buscar_actualizacion"
+                android:textSize="22sp"
+                android:contentDescription="@string/buscar_actualizacion_desc" />
+
+            <Button
+                android:id="@+id/boton_probar_sonidos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/probar_sonidos"
+                android:textSize="22sp"
+                android:contentDescription="@string/probar_sonidos_desc" />
+
+            <Button
+                android:id="@+id/boton_avisar_escribiendo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/avisar_escribiendo_on"
+                android:textSize="20sp"
+                android:contentDescription="@string/avisar_escribiendo_on_desc" />
+
+            <Button
+                android:id="@+id/boton_estado_avisos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/estado_avisos"
+                android:textSize="22sp"
+                android:contentDescription="@string/estado_avisos_desc" />
+
+            <Button
+                android:id="@+id/boton_acerca"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/acerca"
+                android:textSize="22sp"
+                android:contentDescription="@string/acerca_desc" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/volver"
+        android:textSize="22sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

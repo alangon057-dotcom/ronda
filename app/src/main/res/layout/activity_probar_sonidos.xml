@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/probar_sonidos_intro"
+        android:textSize="18sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/son_enviado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="72dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/son_enviado"
+                android:textSize="20sp"
+                android:contentDescription="@string/son_enviado_desc" />
+
+            <Button
+                android:id="@+id/son_grabando"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="72dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/son_grabando"
+                android:textSize="20sp"
+                android:contentDescription="@string/son_grabando_desc" />
+
+            <Button
+                android:id="@+id/son_fin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="72dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/son_fin"
+                android:textSize="20sp"
+                android:contentDescription="@string/son_fin_desc" />
+
+            <Button
+                android:id="@+id/son_nuevo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="72dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/son_nuevo"
+                android:textSize="20sp"
+                android:contentDescription="@string/son_nuevo_desc" />
+
+            <Button
+                android:id="@+id/son_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="72dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/son_error"
+                android:textSize="20sp"
+                android:contentDescription="@string/son_error_desc" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/volver"
+        android:textSize="22sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

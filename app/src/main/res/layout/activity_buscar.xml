@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/buscar_ayuda"
+        android:textSize="18sp"
+        android:accessibilityLiveRegion="polite" />
+
+    <EditText
+        android:id="@+id/campo_busqueda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="8dp"
+        android:hint="@string/buscar_nombre"
+        android:contentDescription="@string/buscar_nombre_desc"
+        android:textSize="20sp"
+        android:inputType="textCapWords"
+        android:maxLines="1"
+        android:importantForAutofill="no" />
+
+    <Button
+        android:id="@+id/boton_buscar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/buscar"
+        android:textSize="22sp"
+        android:contentDescription="@string/buscar_desc" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/lista_resultados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/volver"
+        android:textSize="22sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

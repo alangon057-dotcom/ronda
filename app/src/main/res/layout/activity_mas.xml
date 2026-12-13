@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/mas_ayuda"
+        android:textSize="18sp"
+        android:accessibilityLiveRegion="polite" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/boton_personas_grupos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/personas_grupos"
+                android:textSize="22sp"
+                android:contentDescription="@string/personas_grupos_desc" />
+
+            <Button
+                android:id="@+id/boton_aplicacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/la_aplicacion"
+                android:textSize="22sp"
+                android:contentDescription="@string/la_aplicacion_desc" />
+
+            <Button
+                android:id="@+id/boton_cuenta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="88dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/tu_cuenta"
+                android:textSize="22sp"
+                android:contentDescription="@string/tu_cuenta_desc" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/volver"
+        android:textSize="22sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:name=".RondaApp"
+        android:label="@string/nombre_app_prueba"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".EntradaActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UsuariosActivity"
+            android:exported="false"
+            android:label="@string/app_name" />
+
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".MasActivity"
+            android:exported="false"
+            android:label="@string/mas_opciones" />
+
+        <activity
+            android:name=".PersonasGruposActivity"
+            android:exported="false"
+            android:label="@string/personas_grupos" />
+
+        <activity
+            android:name=".AplicacionActivity"
+            android:exported="false"
+            android:label="@string/la_aplicacion" />
+
+        <activity
+            android:name=".CuentaActivity"
+            android:exported="false"
+            android:label="@string/tu_cuenta" />
+
+        <activity
+            android:name=".ChatOpcionesActivity"
+            android:exported="false"
+            android:label="@string/chat_opciones" />
+
+        <activity
+            android:name=".BloqueadosActivity"
+            android:exported="false"
+            android:label="@string/bloqueados" />
+
+        <activity
+            android:name=".BuscarActivity"
+            android:exported="false"
+            android:label="@string/buscar_persona" />
+
+        <activity
+            android:name=".GrupoActivity"
+            android:exported="false"
+            android:label="@string/boton_opciones_grupo" />
+
+        <activity
+            android:name=".CrearGrupoActivity"
+            android:exported="false"
+            android:label="@string/crear_grupo" />
+
+        <activity
+            android:name=".AdminActivity"
+            android:exported="false"
+            android:label="@string/resetear" />
+
+        <activity
+            android:name=".ProbarSonidosActivity"
+            android:exported="false"
+            android:label="@string/probar_sonidos" />
+
+        <activity
+            android:name=".BorrarCuentaActivity"
+            android:exported="false"
+            android:label="@string/borrar_cuenta" />
+
+        <activity
+            android:name=".EstadoAvisosActivity"
+            android:exported="false"
+            android:label="@string/estado_avisos" />
+
+        <activity
+            android:name=".AcercaActivity"
+            android:exported="false"
+            android:label="@string/acerca" />
+
+        <receiver
+            android:name=".ChequeoReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".ReviveReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".ArranqueReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".AvisoService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".AvisosPush"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ReengancheJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="${applicationId}.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

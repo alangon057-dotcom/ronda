@@ -1,0 +1,42 @@
+Ronda: fuente de la app de chat (paquete ar.alan.ronda)
+========================================================
+
+Qué hay acá
+-----------
+- src/ar/alan/ronda/*.java   Todo el código. Sin librerías de terceros: solo el framework de Android.
+- res/                       Layouts, textos (values/strings.xml, todo en español rioplatense), íconos y sonidos (res/raw).
+- AndroidManifest.xml        versionCode 16, versionName 0.16, minSdk 26, targetSdk 34.
+- build.sh                   Cómo se compila hoy a mano (aapt2 + javac + R8 + zipalign + apksigner), sin Gradle.
+- proguard-rules.pro         Los -keep de cada clase que el manifiesto nombra. Con R8 en modo renombrado.
+
+Cómo se compila hoy
+-------------------
+./build.sh  usa el SDK en /downloads/android-sdk, el JDK en /downloads/jdk y firma con un keystore de debug
+que NO está incluido en este zip. Para probar hay que poner otro keystore y, como pidió el usuario,
+otro nombre de paquete (para que se pueda instalar al lado de la app real sin pisarla).
+
+Cosas que NO se pueden romper al migrar
+---------------------------------------
+1. Es una app para una persona ciega que usa el lector de pantalla Jieshuo.
+   - Cada botón y cada campo tiene contentDescription; no puede quedar ninguno sin descripción.
+   - No hay dos botones con el mismo nombre en la misma pantalla.
+   - Ninguna pantalla pasa de cinco botones sin contar Volver.
+   - Nada de FLAG_SECURE: le rompe el lector.
+   - Todo lo que la app dice en voz alta sale por su propio TTS (clase Voz, es-AR).
+2. La firma: las versiones se instalan encima de la anterior, así que el paquete de la app real
+   tiene que seguir firmándose con el mismo certificado de siempre.
+3. No hay certificado pinneado ni claves en los logs.
+4. Los mensajes se guardan cifrados en el teléfono (clase Almacen, con una clave del Android Keystore).
+
+Servidor
+--------
+https://ronda.ronda-servidor.workers.dev (Cloudflare Worker). El contrato de la API está en el
+proyecto aparte; la dirección se cambia en src/ar/alan/ronda/Config.java (URL_SERVIDOR).
+
+Notas para la migración a Gradle + FCM
+--------------------------------------
+- El código no usa AndroidX ni Kotlin: es Java 8 contra el framework, sin dependencias.
+- Las clases que el manifiesto nombra están todas en proguard-rules.pro; si se agregan
+  actividades, receptores o servicios, hay que sumar su -keep.
+- El servicio de avisos (AvisoService) y el reenganche (ReengancheJobService, ReviveReceiver)
+  existen porque hoy no hay push. Con FCM quedarían como respaldo, no como camino principal.

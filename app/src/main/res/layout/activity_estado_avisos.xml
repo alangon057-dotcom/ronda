@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/avisos_nunca"
+        android:textSize="20sp"
+        android:lineSpacingMultiplier="1.2"
+        android:accessibilityLiveRegion="polite" />
+
+    <Button
+        android:id="@+id/boton_reenganchar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="88dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/boton_reenganchar"
+        android:textSize="22sp"
+        android:contentDescription="@string/boton_reenganchar_desc" />
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/volver"
+        android:textSize="22sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

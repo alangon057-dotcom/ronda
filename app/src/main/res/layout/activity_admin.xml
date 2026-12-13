@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/admin_ayuda"
+        android:textSize="18sp"
+        android:accessibilityLiveRegion="polite" />
+
+    <EditText
+        android:id="@+id/campo_nombre_usuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="12dp"
+        android:hint="@string/campo_nombre_usuario"
+        android:contentDescription="@string/campo_nombre_usuario_desc"
+        android:textSize="20sp"
+        android:inputType="textCapWords"
+        android:maxLines="1"
+        android:importantForAutofill="no" />
+
+    <EditText
+        android:id="@+id/campo_clave_nueva"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="8dp"
+        android:hint="@string/campo_clave_nueva"
+        android:contentDescription="@string/campo_clave_nueva_desc"
+        android:textSize="20sp"
+        android:inputType="textPassword"
+        android:maxLines="1"
+        android:importantForAutofill="no" />
+
+    <Button
+        android:id="@+id/boton_resetear_clave"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/boton_resetear_clave"
+        android:textSize="22sp"
+        android:contentDescription="@string/boton_resetear_clave_desc" />
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/volver"
+        android:textSize="22sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

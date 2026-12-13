@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/estado_inicial"
+        android:textSize="18sp"
+        android:accessibilityLiveRegion="none" />
+
+    <EditText
+        android:id="@+id/campo_texto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="8dp"
+        android:hint="@string/hint_mensaje"
+        android:contentDescription="@string/campo_desc"
+        android:textSize="20sp"
+        android:inputType="textCapSentences|textMultiLine"
+        android:maxLines="3"
+        android:importantForAutofill="no" />
+
+    <Button
+        android:id="@+id/boton_enviar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/enviar"
+        android:textSize="20sp"
+        android:contentDescription="@string/enviar_desc" />
+
+    <Button
+        android:id="@+id/boton_grabar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/grabar"
+        android:textSize="20sp"
+        android:contentDescription="@string/grabar_desc" />
+
+    <Button
+        android:id="@+id/boton_leer_nuevos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/leer_nuevos"
+        android:textSize="20sp"
+        android:contentDescription="@string/leer_nuevos_desc" />
+
+    <Button
+        android:id="@+id/boton_bloquear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/bloquear_grabacion"
+        android:textSize="20sp"
+        android:visibility="gone"
+        android:contentDescription="@string/bloquear_grabacion_desc" />
+
+    <Button
+        android:id="@+id/boton_cancelar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/cancelar_grabacion"
+        android:textSize="20sp"
+        android:visibility="gone"
+        android:contentDescription="@string/cancelar_grabacion_desc" />
+
+    <Button
+        android:id="@+id/boton_opciones_grupo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/boton_opciones_grupo"
+        android:textSize="20sp"
+        android:visibility="gone"
+        android:contentDescription="@string/boton_opciones_grupo_desc" />
+
+    <ScrollView
+        android:id="@+id/desplazador"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/lista_mensajes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <Button
+        android:id="@+id/boton_mas_conversacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/chat_opciones"
+        android:textSize="20sp"
+        android:contentDescription="@string/chat_opciones_desc" />
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/volver"
+        android:textSize="20sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

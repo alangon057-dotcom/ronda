@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/chat_opciones_ayuda"
+        android:textSize="18sp"
+        android:accessibilityLiveRegion="polite" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/campo_buscar_chat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:hint="@string/campo_buscar_chat"
+                android:contentDescription="@string/campo_buscar_chat_desc"
+                android:textSize="20sp"
+                android:inputType="text"
+                android:maxLines="1"
+                android:importantForAutofill="no" />
+
+            <Button
+                android:id="@+id/boton_buscar_chat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/boton_buscar_chat"
+                android:textSize="20sp"
+                android:contentDescription="@string/boton_buscar_chat_desc" />
+
+            <Button
+                android:id="@+id/boton_actualizar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/actualizar"
+                android:textSize="20sp"
+                android:contentDescription="@string/actualizar_desc" />
+
+            <Button
+                android:id="@+id/boton_velocidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/velocidad_rapida"
+                android:textSize="20sp"
+                android:contentDescription="@string/velocidad_rapida_desc" />
+            <Button
+                android:id="@+id/boton_bloquear_persona"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/bloquear_persona"
+                android:textSize="20sp"
+                android:contentDescription="@string/bloquear_persona_desc" />
+
+            <Button
+                android:id="@+id/boton_vaciar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/vaciar_chat"
+                android:textSize="20sp"
+                android:contentDescription="@string/vaciar_chat_desc" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/boton_volver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/volver"
+        android:textSize="22sp"
+        android:contentDescription="@string/volver_desc" />
+</LinearLayout>

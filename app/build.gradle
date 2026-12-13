@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ar.alan.ronda'
+    compileSdk 34
+    buildToolsVersion '34.0.0'
+
+    defaultConfig {
+        // Paquete de prueba: se instala al lado de la Ronda real sin pisarla.
+        applicationId 'ar.alan.ronda.prueba'
+        minSdk 26
+        targetSdk 34
+        versionCode 100
+        versionName '0.16-push-prueba'
+        resValue "string", "nombre_app_prueba", "Ronda prueba"
+    }
+
+    signingConfigs {
+        prueba {
+            storeFile file('test.keystore')
+            storePassword 'REDACTADO'
+            keyAlias 'ronda-prueba'
+            keyPassword 'REDACTADO'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.prueba
+        }
+        debug {
+            signingConfig signingConfigs.prueba
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures { buildConfig true }
+    lint { abortOnError false }
+}
+
+dependencies {
+    implementation 'com.google.firebase:firebase-messaging:24.0.0'
+}
