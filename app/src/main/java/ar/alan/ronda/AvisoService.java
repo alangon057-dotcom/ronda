@@ -43,8 +43,8 @@ public class AvisoService extends Service {
     }
 
     public static void asegurar(Context contexto) {
-        // Con push andando, el sondeo no hace falta: lo deja el push.
-        if (Config.SOLO_PUSH && Push.configurado()) {
+        // En esta rama los avisos van solo por push: el sondeo no arranca.
+        if (Config.SOLO_PUSH) {
             return;
         }
         try {

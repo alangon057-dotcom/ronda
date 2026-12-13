@@ -25,7 +25,7 @@
         <activity
             android:name=".EntradaActivity"
             android:exported="true"
-            android:label="@string/app_name"
+            android:label="@string/nombre_app_prueba"
             android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -36,12 +36,12 @@
         <activity
             android:name=".UsuariosActivity"
             android:exported="false"
-            android:label="@string/app_name" />
+            android:label="@string/nombre_app_prueba" />
 
         <activity
             android:name=".ChatActivity"
             android:exported="false"
-            android:label="@string/app_name"
+            android:label="@string/nombre_app_prueba"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
