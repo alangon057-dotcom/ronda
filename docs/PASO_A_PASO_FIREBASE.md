@@ -5,7 +5,7 @@ la caja fuerte). No cuesta plata: FCM entra en el plan Spark y no pide tarjeta.
 
 ## 1. Crear el proyecto
 
-1. Abrir `https://console.firebase.google.com/` con la cuenta `alangon057@gmail.com`.
+1. Abrir `https://console.firebase.google.com/` con la cuenta de Google de Alan.
 2. "Crear un proyecto" (o "Add project").
    - Nombre: **Ronda**
    - Id: **ronda-push** (si está tomado, `ronda-chat`)
