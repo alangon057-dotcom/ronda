@@ -15,12 +15,26 @@ android {
         resValue "string", "nombre_app_prueba", "Ronda prueba"
     }
 
+    // La llave de firma NO va en el repositorio. Se pasa al compilar por variables
+    // de entorno (o en ~/.gradle/gradle.properties, que no se sube):
+    //   RONDA_KEYSTORE           ruta al archivo .keystore
+    //   RONDA_KEYSTORE_PASSWORD  contraseña del almacén
+    //   RONDA_KEY_ALIAS          alias de la clave
+    //   RONDA_KEY_PASSWORD       contraseña de la clave (si falta, usa la del almacén)
+    def ksRuta = System.getenv("RONDA_KEYSTORE")
+    def ksClave = System.getenv("RONDA_KEYSTORE_PASSWORD")
+    def ksAlias = System.getenv("RONDA_KEY_ALIAS")
+    def ksClaveClave = System.getenv("RONDA_KEY_PASSWORD")
+    def hayFirma = ksRuta && ksClave && ksAlias
+
     signingConfigs {
         prueba {
-            storeFile file('test.keystore')
-            storePassword 'REDACTADO'
-            keyAlias 'ronda-prueba'
-            keyPassword 'REDACTADO'
+            if (hayFirma) {
+                storeFile file(ksRuta)
+                storePassword ksClave
+                keyAlias ksAlias
+                keyPassword ksClaveClave ?: ksClave
+            }
         }
     }
 
@@ -28,10 +42,14 @@ android {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.prueba
+            if (hayFirma) {
+                signingConfig signingConfigs.prueba
+            }
         }
         debug {
-            signingConfig signingConfigs.prueba
+            if (hayFirma) {
+                signingConfig signingConfigs.prueba
+            }
         }
     }
 
