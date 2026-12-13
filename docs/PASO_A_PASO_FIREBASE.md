@@ -50,3 +50,11 @@ cargarla él, el archivo se le pasa por un canal que no sea un mensaje.
 2. Compilar, verificar el APK (paquete, versionCode, clases, firma) y pasarlo.
 3. `GET /salud` del Worker tiene que decir `"push": true`.
 4. Probar con el plan de `docs/PRUEBAS_PUSH.md`.
+
+## 6. Cuando esta rama pase a ser la app de todos
+
+`Config.FCM_APP_ID` es el identificador de UNA app (uno por paquete). En esta rama
+va el de `ar.alan.ronda.prueba`. Al publicar la versión de todos hay que cambiar
+ese valor por el de `ar.alan.ronda`, y también `applicationId` y `versionName` en
+`app/build.gradle`, y firmar con la keystore de siempre. Si se deja el app id de
+la prueba, el push no le llega a la app real.
