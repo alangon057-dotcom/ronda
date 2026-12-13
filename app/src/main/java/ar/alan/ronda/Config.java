@@ -10,10 +10,10 @@ public class Config {
     /** true en las compilaciones de prueba: no pisa la app real ni se actualiza sola. */
     public static final boolean ES_PRUEBA = true;
 
-    /** Mientras sea true, los avisos van solo por push (el sondeo queda apagado). */
+    /** En esta rama los avisos van solo por push: el sondeo no arranca. */
     public static final boolean SOLO_PUSH = true;
 
-    /** Datos del proyecto de Firebase. Si están vacíos, la app usa el sondeo de siempre. */
+    /** Datos del proyecto de Firebase. Si están vacíos, no hay push. */
     public static final String FCM_PROYECTO = "";
     public static final String FCM_APP_ID = "";
     public static final String FCM_API_KEY = "";

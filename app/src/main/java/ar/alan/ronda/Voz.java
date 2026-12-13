@@ -51,6 +51,10 @@ public class Voz {
         if (texto == null || texto.length() == 0) {
             return;
         }
+        if (Microfono.abierto()) {
+            // Se grabaría dentro del mensaje de voz.
+            return;
+        }
         if (listo && tts != null) {
             pendiente = null;
             tts.speak(texto, TextToSpeech.QUEUE_FLUSH, null, "d" + System.nanoTime());
@@ -62,6 +66,9 @@ public class Voz {
 
     public void agregar(String texto) {
         if (texto == null || texto.length() == 0) {
+            return;
+        }
+        if (Microfono.abierto()) {
             return;
         }
         if (listo && tts != null) {
@@ -78,6 +85,9 @@ public class Voz {
      */
     public void avisar(String texto) {
         if (texto == null || texto.length() == 0) {
+            return;
+        }
+        if (Microfono.abierto()) {
             return;
         }
         if (listo && tts != null && !hablando()) {

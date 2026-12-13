@@ -76,6 +76,17 @@ public class Push {
         prefs(contexto).edit().putString(CLAVE_TOKEN, token).apply();
     }
 
+    /** "apagado" (sin datos del proyecto), "sin_registro" o "listo". */
+    public static String estado(Context contexto) {
+        if (!configurado()) {
+            return "apagado";
+        }
+        if (tokenGuardado(contexto).length() == 0) {
+            return "sin_registro";
+        }
+        return "listo";
+    }
+
     /** Cuándo llegó el último aviso por push (milisegundos), 0 si ninguno. */
     public static long ultimaLlegada(Context contexto) {
         return prefs(contexto).getLong(CLAVE_ULTIMO, 0L);

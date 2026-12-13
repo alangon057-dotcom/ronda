@@ -1,19 +1,22 @@
-Ronda: fuente de la app de chat (paquete ar.alan.ronda)
-========================================================
+Ronda: fuente de la app de chat (paquete ar.alan.ronda) — version 0.17 (versionCode 17)
+=====================================================================================
+
+Esta es la base exacta con la que se compilo el APK 0.17 publicado
+(297.643 bytes, SHA-256 28be4f568539811ca42cc7b7fdb347165727bba9e0c1512878536d42b2aa2d58).
 
 Qué hay acá
 -----------
 - src/ar/alan/ronda/*.java   Todo el código. Sin librerías de terceros: solo el framework de Android.
 - res/                       Layouts, textos (values/strings.xml, todo en español rioplatense), íconos y sonidos (res/raw).
-- AndroidManifest.xml        versionCode 16, versionName 0.16, minSdk 26, targetSdk 34.
+- AndroidManifest.xml        versionCode 17, versionName 0.17, minSdk 26, targetSdk 34.
 - build.sh                   Cómo se compila hoy a mano (aapt2 + javac + R8 + zipalign + apksigner), sin Gradle.
 - proguard-rules.pro         Los -keep de cada clase que el manifiesto nombra. Con R8 en modo renombrado.
 
 Cómo se compila hoy
 -------------------
-./build.sh  usa el SDK en /downloads/android-sdk, el JDK en /downloads/jdk y firma con un keystore de debug
-que NO está incluido en este zip. Para probar hay que poner otro keystore y, como pidió el usuario,
-otro nombre de paquete (para que se pueda instalar al lado de la app real sin pisarla).
+./build.sh usa el SDK en /downloads/android-sdk, el JDK en /downloads/jdk y firma con un keystore de debug
+que NO está incluido en este zip. Para la rama de prueba hay que poner otro keystore Y otro nombre de
+paquete (por ejemplo ar.alan.ronda.prueba), así se instala al lado y no pisa la app que el usuario usa.
 
 Cosas que NO se pueden romper al migrar
 ---------------------------------------
@@ -23,6 +26,9 @@ Cosas que NO se pueden romper al migrar
    - Ninguna pantalla pasa de cinco botones sin contar Volver.
    - Nada de FLAG_SECURE: le rompe el lector.
    - Todo lo que la app dice en voz alta sale por su propio TTS (clase Voz, es-AR).
+   - Con el micrófono abierto la app no habla ni suena NADA (clase Microfono): si hablara, esa voz
+     quedaría grabada dentro del mensaje de voz. Cualquier cosa nueva que suene tiene que pasar por
+     Voz o por Sonidos, que son los dos lugares que respetan ese silencio.
 2. La firma: las versiones se instalan encima de la anterior, así que el paquete de la app real
    tiene que seguir firmándose con el mismo certificado de siempre.
 3. No hay certificado pinneado ni claves en los logs.
@@ -30,13 +36,14 @@ Cosas que NO se pueden romper al migrar
 
 Servidor
 --------
-https://ronda.ronda-servidor.workers.dev (Cloudflare Worker). El contrato de la API está en el
-proyecto aparte; la dirección se cambia en src/ar/alan/ronda/Config.java (URL_SERVIDOR).
+https://ronda.ronda-servidor.workers.dev (Cloudflare Worker). La dirección se cambia en
+src/ar/alan/ronda/Config.java (URL_SERVIDOR).
 
 Notas para la migración a Gradle + FCM
 --------------------------------------
 - El código no usa AndroidX ni Kotlin: es Java 8 contra el framework, sin dependencias.
-- Las clases que el manifiesto nombra están todas en proguard-rules.pro; si se agregan
-  actividades, receptores o servicios, hay que sumar su -keep.
-- El servicio de avisos (AvisoService) y el reenganche (ReengancheJobService, ReviveReceiver)
-  existen porque hoy no hay push. Con FCM quedarían como respaldo, no como camino principal.
+- Las clases que el manifiesto nombra están todas en proguard-rules.pro; si se agregan actividades,
+  receptores o servicios, hay que sumar su -keep.
+- El servicio de avisos (AvisoService), el reenganche (ReengancheJobService, ReviveReceiver) y el
+  chequeo de 15 minutos (ChequeoReceiver) existen porque hoy no hay push. Con FCM quedarían como
+  respaldo, no como camino principal.

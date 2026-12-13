@@ -152,7 +152,11 @@ public class Notificador {
                     break;
                 }
             }
-            String canal = silencio ? CANAL_SILENCIADO : (deGrupo ? CANAL_GRUPO : CANAL_PRIVADO);
+            // Con el micrófono abierto, la notificación sale por el canal callado:
+            // si sonara, el sonido quedaría grabado dentro del mensaje de voz.
+            boolean callar = Microfono.abierto();
+            String canal = (silencio || callar)
+                    ? CANAL_SILENCIADO : (deGrupo ? CANAL_GRUPO : CANAL_PRIVADO);
 
             String titulo;
             StringBuilder cuerpo = new StringBuilder();
@@ -194,11 +198,11 @@ public class Notificador {
                     .setContentText(cuerpo.toString())
                     .setStyle(new Notification.BigTextStyle().bigText(cuerpo.toString()))
                     .setCategory(Notification.CATEGORY_MESSAGE)
-                    .setPriority(silencio ? Notification.PRIORITY_LOW : Notification.PRIORITY_HIGH)
+                    .setPriority((silencio || callar) ? Notification.PRIORITY_LOW : Notification.PRIORITY_HIGH)
                     .setContentIntent(abrirApp(contexto))
                     .setAutoCancel(true)
                     .setOnlyAlertOnce(false);
-            if (silencio) {
+            if (silencio || callar) {
                 b.setSound(null);
             }
             gestor.notify(silencio ? ID_SILENCIADA : ID_NOTIFICACION, b.build());
@@ -234,6 +238,10 @@ public class Notificador {
     }
 
     public static void notificarFalla(Context contexto, String corto) {
+        if (Microfono.abierto()) {
+            // Suena: se grabaría. El próximo chequeo fallido lo vuelve a avisar.
+            return;
+        }
         try {
             crearCanal(contexto);
             NotificationManager gestor = (NotificationManager) contexto.getSystemService(Context.NOTIFICATION_SERVICE);

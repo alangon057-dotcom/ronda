@@ -82,6 +82,10 @@ public class Sonidos {
 
     /** Reproduce el sonido del evento pedido. Si todavía está cargando, lo toca al terminar. */
     public static void reproducir(Context contexto, int cual) {
+        if (Microfono.abierto()) {
+            // Se grabaría dentro del mensaje de voz.
+            return;
+        }
         if (pool == null) {
             preparar(contexto);
         }

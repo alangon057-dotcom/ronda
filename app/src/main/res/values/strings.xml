@@ -365,5 +365,6 @@ Los mensajes de voz duran hasta 30 segundos.</string>
     <string name="estado_push">Los avisos llegan por push. El último llegó a las %1$s.</string>
     <string name="estado_push_nunca">Los avisos llegan por push. Todavía no llegó ninguno desde que instalaste esta prueba.</string>
     <string name="estado_push_apagado">Esta es una compilación de prueba, sin avisos. Sirve para ver que la app funciona igual que la de siempre.</string>
+    <string name="estado_push_sin_registro">El push está configurado, pero este teléfono todavía no se registró. Lo estoy intentando de nuevo. Si sigue así, abrí la app con la sesión iniciada y volvé a esta pantalla.</string>
     <string name="prueba_no_actualiza">Esta es una versión de prueba: no se actualiza sola. La Ronda de todos se actualiza desde la otra app.</string>
 </resources>

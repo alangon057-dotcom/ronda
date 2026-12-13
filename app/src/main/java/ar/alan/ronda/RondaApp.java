@@ -10,7 +10,7 @@ public class RondaApp extends Application {
     public void onCreate() {
         super.onCreate();
         Push.preparar(this);
-        if (!(Config.SOLO_PUSH && Push.configurado())) {
+        if (!Config.SOLO_PUSH) {
             ReengancheJobService.programar(this);
         }
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {

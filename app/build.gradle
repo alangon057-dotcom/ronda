@@ -11,7 +11,7 @@ android {
         minSdk 26
         targetSdk 34
         versionCode 100
-        versionName '0.16-push-prueba'
+        versionName '0.17-push-prueba'
         resValue "string", "nombre_app_prueba", "Ronda prueba"
     }
 

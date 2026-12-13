@@ -43,6 +43,8 @@ public class ChatActivity extends Activity {
     private static final long VENTANA_TOQUE_MS = 600;
     /** Cuántos píxeles hay que deslizar hacia arriba para bloquear la grabación. */
     private static final float UMBRAL_DESLIZAR_PX = 120f;
+    /** Espera entre el sonido de "empieza la grabación" y la apertura del micrófono. */
+    private static final long RETARDO_MIC_MS = 300L;
 
     private long otroId;
     private long grupoId;
@@ -79,6 +81,8 @@ public class ChatActivity extends Activity {
     private boolean cortadoAutomatico = false;
     private boolean porMantener = false;
     private boolean bloqueada = false;
+    /** Se está por abrir el micrófono (entre el sonido y la grabación). */
+    private boolean abriendo = false;
     private float yInicial = 0f;
     private boolean tocando = false;
     private long ultimoToque = 0L;
@@ -246,6 +250,14 @@ public class ChatActivity extends Activity {
                         tocando = false;
                         ultimoToque = System.currentTimeMillis();
                         manejador.removeCallbacks(inicioPorMantener);
+                        if (abriendo) {
+                            // Soltó antes de que se abriera el micrófono.
+                            manejador.removeCallbacks(abrirMicrofono);
+                            abriendo = false;
+                            Microfono.cerrar();
+                            estado.setText(getString(R.string.estado_inicial));
+                            return true;
+                        }
                         if (grabador.grabando()) {
                             porMantener = false;
                             terminarGrabacion();
@@ -377,10 +389,12 @@ public class ChatActivity extends Activity {
         super.onDestroy();
         cancelarRefrescoAutomatico();
         manejador.removeCallbacks(corteAutomatico);
+        manejador.removeCallbacks(abrirMicrofono);
         try {
             grabador.cancelar();
         } catch (Exception ignorada) {
         }
+        Microfono.cerrar();
         if (lectura != null) {
             lectura.cerrar();
         }
@@ -546,6 +560,9 @@ public class ChatActivity extends Activity {
     }
 
     private void arrancarLectura(List<Mensaje> pendientes) {
+        if (Microfono.abierto()) {
+            return;
+        }
         if (pendientes == null || pendientes.isEmpty()) {
             Sonidos.reproducir(this, Sonidos.ERROR);
             mostrarEstado(getString(R.string.lectura_nada), true);
@@ -1056,7 +1073,7 @@ public class ChatActivity extends Activity {
     }
 
     private void empezarGrabacion(boolean mantener) {
-        if (grabador.grabando()) {
+        if (grabador.grabando() || abriendo) {
             return;
         }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -1065,25 +1082,49 @@ public class ChatActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
             return;
         }
-        try {
-            grabador.empezar(this);
-            manejador.removeCallbacks(corteAutomatico);
-            manejador.postDelayed(corteAutomatico, Config.DURACION_MAX_AUDIO_MS);
-            Sonidos.reproducir(this, Sonidos.GRABAR_EMPEZAR);
-            bloqueada = false;
-            botonGrabar.setText(getString(R.string.terminar_grabacion));
-            botonGrabar.setContentDescription(getString(R.string.terminar_grabacion_desc));
-            findViewById(R.id.boton_cancelar).setVisibility(View.VISIBLE);
-            findViewById(R.id.boton_bloquear).setVisibility(View.VISIBLE);
-            // Mientras graba quedan solo los botones de la grabación.
-            botonLeer.setVisibility(View.GONE);
-            botonMasConversacion.setVisibility(View.GONE);
-            mostrarEstado(getString(mantener ? R.string.grabando_mantener : R.string.grabando_tocar), true);
-        } catch (Exception e) {
-            Sonidos.reproducir(this, Sonidos.ERROR);
-            mostrarEstado(getString(R.string.error_grabar), true);
+        // Nada de voz mientras graba: se grabaría y le llegaría a la otra persona.
+        // Se corta la lectura y la reproducción, se avisa con el sonido de siempre
+        // y el micrófono se abre un instante después, para que el sonido no quede
+        // adentro del mensaje.
+        if (lectura != null) {
+            lectura.detener();
         }
+        soltarReproductor();
+        Sonidos.reproducir(this, Sonidos.GRABAR_EMPEZAR);
+        Microfono.abrir();
+        abriendo = true;
+        porMantener = mantener;
+        // El texto sí queda en pantalla (el lector lo puede leer cuando quiera),
+        // pero la app no lo dice en voz alta.
+        estado.setText(getString(mantener ? R.string.grabando_mantener : R.string.grabando_tocar));
+        manejador.removeCallbacks(abrirMicrofono);
+        manejador.postDelayed(abrirMicrofono, RETARDO_MIC_MS);
     }
+
+    /** Abre el micrófono, ya con la app en silencio. */
+    private final Runnable abrirMicrofono = new Runnable() {
+        @Override
+        public void run() {
+            abriendo = false;
+            try {
+                grabador.empezar(ChatActivity.this);
+                manejador.removeCallbacks(corteAutomatico);
+                manejador.postDelayed(corteAutomatico, Config.DURACION_MAX_AUDIO_MS);
+                bloqueada = false;
+                botonGrabar.setText(getString(R.string.terminar_grabacion));
+                botonGrabar.setContentDescription(getString(R.string.terminar_grabacion_desc));
+                findViewById(R.id.boton_cancelar).setVisibility(View.VISIBLE);
+                findViewById(R.id.boton_bloquear).setVisibility(View.VISIBLE);
+                // Mientras graba quedan solo los botones de la grabación.
+                botonLeer.setVisibility(View.GONE);
+                botonMasConversacion.setVisibility(View.GONE);
+            } catch (Exception e) {
+                Microfono.cerrar();
+                Sonidos.reproducir(ChatActivity.this, Sonidos.ERROR);
+                estado.setText(getString(R.string.error_grabar));
+            }
+        }
+    };
 
     /** Bloquea la grabación: sigue grabando aunque suelte el dedo, hasta tocar Enviar. */
     private void bloquearGrabacion() {
@@ -1108,6 +1149,7 @@ public class ChatActivity extends Activity {
             grabador.cancelar();
         } catch (Exception ignorada) {
         }
+        Microfono.cerrar();
         Sonidos.reproducir(this, Sonidos.GRABAR_TERMINAR);
         bloqueada = false;
         botonGrabar.setText(getString(R.string.grabar));
@@ -1130,6 +1172,7 @@ public class ChatActivity extends Activity {
         } catch (Exception e) {
             error = e.getMessage() == null ? getString(R.string.error_grabar) : e.getMessage();
         }
+        Microfono.cerrar();
         bloqueada = false;
         botonGrabar.setText(getString(R.string.grabar));
         botonGrabar.setContentDescription(getString(R.string.grabar_desc));
@@ -1228,6 +1271,9 @@ public class ChatActivity extends Activity {
     // ---------- audio ----------
 
     private void reproducirAudio(Mensaje m) {
+        if (Microfono.abierto()) {
+            return;
+        }
         if (m.audio == null || m.audio.length() == 0) {
             mostrarEstado(getString(R.string.audio_no_guardado), true);
             return;

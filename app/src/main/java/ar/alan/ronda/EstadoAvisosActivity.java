@@ -66,8 +66,14 @@ public class EstadoAvisosActivity extends Activity {
     /** El estado, en una frase que se pueda decir en voz alta. */
     private String informe() {
         if (Config.SOLO_PUSH) {
-            if (!Push.configurado()) {
+            String estado = Push.estado(this);
+            if ("apagado".equals(estado)) {
                 return getString(R.string.estado_push_apagado);
+            }
+            if ("sin_registro".equals(estado)) {
+                // Se reintenta al abrir la pantalla: si sigue así, algo frena el registro.
+                Push.registrar(this);
+                return getString(R.string.estado_push_sin_registro);
             }
             long ultimoPush = Push.ultimaLlegada(this);
             if (ultimoPush <= 0) {
@@ -99,8 +105,9 @@ public class EstadoAvisosActivity extends Activity {
 
     private void reenganchar() {
         if (Config.SOLO_PUSH) {
-            // Con push no hay nada que reenganchar: se dice cómo está y listo.
-            Push.registrarSiHaceFalta(this);
+            // Con push no hay nada que reenganchar: se vuelve a pedir el registro
+            // del teléfono y se dice cómo está.
+            Push.registrar(this);
             decir(informe());
             return;
         }
