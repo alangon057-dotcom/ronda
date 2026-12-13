@@ -76,10 +76,28 @@ public class Push {
         prefs(contexto).edit().putString(CLAVE_TOKEN, token).apply();
     }
 
-    /** "apagado" (sin datos del proyecto), "sin_registro" o "listo". */
+    /** Si el teléfono tiene los servicios de Google: sin ellos no hay push. */
+    public static boolean hayServicios(Context contexto) {
+        // Por reflexión: así esta clase compila aunque los servicios de Google no
+        // estén en el classpath de compilación. Si no están en el teléfono, no hay push.
+        try {
+            Class<?> clase = Class.forName("com.google.android.gms.common.GoogleApiAvailability");
+            Object instancia = clase.getMethod("getInstance").invoke(null);
+            Object codigo = clase.getMethod("isGooglePlayServicesAvailable", Context.class)
+                    .invoke(instancia, contexto);
+            return Integer.valueOf(0).equals(codigo);
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    /** "apagado", "sin_servicios", "sin_registro" o "listo". */
     public static String estado(Context contexto) {
         if (!configurado()) {
             return "apagado";
+        }
+        if (!hayServicios(contexto)) {
+            return "sin_servicios";
         }
         if (tokenGuardado(contexto).length() == 0) {
             return "sin_registro";

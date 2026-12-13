@@ -70,6 +70,9 @@ public class EstadoAvisosActivity extends Activity {
             if ("apagado".equals(estado)) {
                 return getString(R.string.estado_push_apagado);
             }
+            if ("sin_servicios".equals(estado)) {
+                return getString(R.string.estado_push_sin_servicios);
+            }
             if ("sin_registro".equals(estado)) {
                 // Se reintenta al abrir la pantalla: si sigue así, algo frena el registro.
                 Push.registrar(this);
